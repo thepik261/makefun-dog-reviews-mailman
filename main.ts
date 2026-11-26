@@ -9,6 +9,10 @@ const LINE =
 const out = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 
 mkdirSync(dirname(out), { recursive: true });
-chmodSync(dirname(out), 0o755);
+try {
+  chmodSync(dirname(out), 0o755);
+} catch {
+  /* directory already existed with its own permissions */
+}
 writeFileSync(out, LINE, "utf8");
 chmodSync(out, 0o644);
